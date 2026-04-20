@@ -32,4 +32,9 @@ public class ClienteRepository {
     public void  delete(int index){
         clientes.remove(index);
     }
+
+    public void  cargarDatos(){
+        clientes.add(new Cliente("60908888","Juan","903344554","juan@gmsil"));
+        clientes.add(new Cliente("65408888"," Bernardo","903366344","bernardo@gmsil"));
+    }
 }

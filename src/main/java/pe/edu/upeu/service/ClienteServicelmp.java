@@ -5,28 +5,40 @@ import pe.edu.upeu.repository.ClienteRepository;
 
 import java.util.List;
 
-public class ClienteServicelmp extends ClienteRepository implements ClienteService{
+public class ClienteServicelmp implements ClienteService{
+    ClienteRepository cr=ClienteRepository.getInstance();
+    private static  ClienteService instance=new ClienteServicelmp();
+
+    public static ClienteService getInstance(){
+        if (instance==null){
+            instance=new ClienteServicelmp();
+        }
+        return instance;
+
+
+
+    }
+
     @Override
     public void save(Cliente c) {
-        super.save(c);
 
     }
 
     @Override
     public List<Cliente> finnAll() {
-
-        return super.finall();
+        if (cr.finall().isEmpty());
+            return cr.finall();
     }
 
     @Override
     public void uptade(Cliente c, int index) {
-        super.update(c, index);
+        cr.update(c, index);
 
     }
 
     @Override
     public void delete(int index) {
-        super.delete(index);
+        cr.delete(index);
 
     }
 }
